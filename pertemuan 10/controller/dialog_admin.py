@@ -34,20 +34,21 @@ class Dialog_tambah_user(QtWidgets.QDialog, TambahUserUI):
         self.accept()
 
 class Dialog_ubah_user(QtWidgets.QDialog, UbahUserUI):
-    def __init__(self, nama, username, password, level):
+    def __init__(self, username):
         super().__init__()
         self.setupUi(self)
-
-        self.lineEdit.setText(nama)
-        self.lineEdit_2.setText(username)
-        self.lineEdit_2.setEnabled(False) 
-        self.lineEdit_3.setText(password)
-        if level == "Admin":
-            self.radioButton.setChecked(True)
-        else:
-            self.radioButton_2.setChecked(True)
-
         self.user = User()
+
+        data = self.user.select_by_id(username)
+        if data:
+            self.lineEdit.setText(str(data[0]))
+            self.lineEdit_2.setText(str(data[1]))
+            self.lineEdit_2.setEnabled(False)  
+            self.lineEdit_3.setText(str(data[2]))
+            if str(data[3]) == "Admin":
+                self.radioButton.setChecked(True)
+            else:
+                self.radioButton_2.setChecked(True)
 
         self.pushButton.clicked.connect(self.ubah_data)
         self.pushButton_2.clicked.connect(self.reject)

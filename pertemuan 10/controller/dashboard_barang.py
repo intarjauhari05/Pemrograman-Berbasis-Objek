@@ -43,11 +43,10 @@ class HalamanKasir(QtWidgets.QMainWindow, KasirUI):
             return
 
         id_barang = self.tableWidget.item(row, 0).text()
-        data = self.barang.select_by_id(id_barang)
-        if data:
-            dialog = UbahBarangUI(str(data[0]), str(data[1]), str(data[2]), str(data[3]), str(data[4]))
-            if dialog.exec_() == QtWidgets.QDialog.Accepted:
-                self.tampil_tabel()
+
+        dialog = UbahBarangUI(id_barang)
+        if dialog.exec_() == QtWidgets.QDialog.Accepted:
+            self.tampil_tabel()
 
     def konfirmasi_hapus(self):
         row = self.tableWidget.currentRow()

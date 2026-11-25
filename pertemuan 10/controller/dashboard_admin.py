@@ -43,11 +43,9 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
 
         username = self.tableWidget.item(row, 1).text()
 
-        data = self.user.select_by_id(username)
-        if data:
-            dialog = UbahUserUI(str(data[0]), str(data[1]), str(data[2]), str(data[3]))
-            if dialog.exec_() == QtWidgets.QDialog.Accepted:
-                self.tampil_tabel()
+        dialog = UbahUserUI(username)
+        if dialog.exec_() == QtWidgets.QDialog.Accepted:
+            self.tampil_tabel()
 
     def konfirmasi_hapus(self):
         row = self.tableWidget.currentRow()

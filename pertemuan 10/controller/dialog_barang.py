@@ -30,25 +30,29 @@ class Dialog_tambah_barang(QtWidgets.QDialog, TambahBarangUI):
         self.accept()
 
 class Dialog_ubah_barang(QtWidgets.QDialog, UbahBarangUI):
-    def __init__(self, id_barang, nama, stok, harga, kategori):
+    def __init__(self, id_barang):
         super().__init__()
         self.setupUi(self)
+        self.barang = Barang()
 
         self.kategori_model = Kategori()
         data_kategori = self.kategori_model.get_Data()
         self.comboBox.clear()
         for k in data_kategori:
             self.comboBox.addItem(str(k[1]))
-        self.lineEdit.setText(id_barang)
-        self.lineEdit.setEnabled(False)
-        self.lineEdit_2.setText(nama)
-        try:
-            self.spinBox.setValue(int(stok))
-        except (ValueError, TypeError):
-            self.spinBox.setValue(0)
-        self.lineEdit_4.setText(str(harga))
-        self.comboBox.setCurrentText(str(kategori))
-        self.barang = Barang()
+
+        data = self.barang.select_by_id(id_barang)
+        if data:
+            self.lineEdit.setText(str(data[0]))
+            self.lineEdit.setEnabled(False)  
+            self.lineEdit_2.setText(str(data[1]))
+            try:
+                self.spinBox.setValue(int(data[2]))
+            except (ValueError, TypeError):
+                self.spinBox.setValue(0)
+            self.lineEdit_4.setText(str(data[3]))
+            self.comboBox.setCurrentText(str(data[4]))
+
         self.pushButton.clicked.connect(self.ubah_data)
         self.pushButton_2.clicked.connect(self.reject)
 
