@@ -1,4 +1,1 @@
-import os
-
-stream = os.popen('pip list')
-print(stream.read())
+print("hello world")

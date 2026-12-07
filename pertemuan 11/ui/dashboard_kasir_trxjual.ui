@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>888</width>
+    <height>745</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>30</y>
+      <width>331</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Dashboard Barang(Transaksi Penjualan)</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="tableWidget">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>130</y>
+      <width>871</width>
+      <height>571</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QWidget" name="">
+    <property name="geometry">
+     <rect>
+      <x>540</x>
+      <y>90</y>
+      <width>333</width>
+      <height>29</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="pushButton">
+       <property name="text">
+        <string>Tambah</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../icon/plus.png</normaloff>../icon/plus.png</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_2">
+       <property name="text">
+        <string>Ubah</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../icon/notes.png</normaloff>../icon/notes.png</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_3">
+       <property name="text">
+        <string>Hapus</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../icon/trash.png</normaloff>../icon/trash.png</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_4">
+       <property name="text">
+        <string>Logout</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../icon/logout.png</normaloff>../icon/logout.png</iconset>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>888</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menukelola">
+    <property name="title">
+     <string>kelola</string>
+    </property>
+    <addaction name="actionBarang"/>
+    <addaction name="actionTransaksi_Pembelian"/>
+    <addaction name="actionTransaksi_Penjualan"/>
+   </widget>
+   <addaction name="menukelola"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionBarang">
+   <property name="text">
+    <string>Barang</string>
+   </property>
+  </action>
+  <action name="actionTransaksi_Pembelian">
+   <property name="text">
+    <string>Transaksi Pembelian</string>
+   </property>
+  </action>
+  <action name="actionTransaksi_Penjualan">
+   <property name="text">
+    <string>Transaksi Penjualan</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
